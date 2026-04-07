@@ -347,6 +347,15 @@ if (isset($_GET['enviar'])) {
       </div>
     </div>
 
+    <script>
+function loghout(){
+    document.getElementById('mensagem').style.display = 'flex';
+}
+function closeForm(){
+    document.getElementById('mensagem').style.display = 'none';
+}
+</script>
+
    
 </body>
 </html>
