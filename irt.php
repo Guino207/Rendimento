@@ -3,35 +3,36 @@ if (isset($_GET['enviar'])) {
     $mc = $_GET['mc'];
 }
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>IRT - Imposto sobre Rendimento de trabalho</title>
+    <link rel="stylesheet" href="./assets/css/irt.css">
 </head>
 <body>
-    <div class="voltar">
-        <a href="irt.php">Voltar ao inicio</a>
-    </div>
 
+<div class="voltar">
+<a href="irt.php">Voltar ao início</a>
+</div>
+
+   
     <div class="tudo">
+        <div class="lado">
         <div class="form">
             <form action="" method="get">
-                <h3 style="text-align: center;">Material Coletavel</h3>
-                <input type="number" name="mc" placeholder="Digite o valor da materia coletavel" required>
+                <h3 style="text-align:center;">Matéria Coletável</h3>
+                <input type="number" name="mc" placeholder="Digite o valor da matéria coletável" required>
                 <button type="submit" name="enviar">Enviar</button>
             </form>
         </div>
-    </div>
 
-
-    <div class="resultado">
-        <div class="back-button">
-            <button type="submit" class="ver" onclick="loghout()">Ver tabela detalhada</button>
-        </div>
-    </div>
-    <?php
+        <div class="resultado">
+             <div class="back-button">
+   <button type="submit" class="ver" onclick="loghout()">Ver tabela detalhada</button>
+            <?php
             if (isset($mc)) {
                 if($mc < 100000):
                     echo '<p>Não faz parte da tabela do IRT</p>';
@@ -99,8 +100,10 @@ if (isset($_GET['enviar'])) {
                 endif;
             }
             ?>
+        </div>
+    </div>
 
-            <div class="Terminar" id="mensagem">
+<div class="Terminar" id="mensagem">
       <div class="conteudo">
         <div class="">
             <table>
@@ -347,7 +350,8 @@ if (isset($_GET['enviar'])) {
       </div>
     </div>
 
-    <script>
+
+<script>
 function loghout(){
     document.getElementById('mensagem').style.display = 'flex';
 }
@@ -355,7 +359,5 @@ function closeForm(){
     document.getElementById('mensagem').style.display = 'none';
 }
 </script>
-
-   
 </body>
 </html>
